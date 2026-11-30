@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pre-Token Atlas — 198 stars yet to rise</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="dateline"><span>Atlas of the Unlaunched</span><span>Snapshot · 14 November 2026</span><span>Source · DefiLlama</span></p>
+    <p class="kicker">Token Radar</p>
+    <h1>The Pre-Token Atlas</h1>
+    <p class="subtitle"><em>198 stars yet to rise.</em></p>
+    <p class="lede">Every protocol DefiLlama tracks that records no token, drawn as a sky.
+    The brighter the star, the more its launch would be worth if the market
+    priced it like the live protocols in the same snapshot. Each star carries
+    the steps to farm it — what they cost, and how long they take. No launch
+    is guaranteed; an implied value is this atlas&rsquo;s claim, not a promise.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sky-grid" aria-label="Star chart">
+    <div class="sky-wrap">
+      <svg id="chart" viewBox="0 0 900 560" role="img" aria-label="Star chart: pre-token protocols grouped into constellations by category">
+        <defs>
+          <radialGradient id="skyGlow" cx="50%" cy="0%" r="90%">
+            <stop offset="0%" stop-color="#1c2450" stop-opacity="0.9"/>
+            <stop offset="55%" stop-color="#0b1026" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#0b1026" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="starGlow" x="-90%" y="-90%" width="280%" height="280%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <rect x="0" y="0" width="900" height="560" fill="url(#skyGlow)"/>
+        <g id="decor"></g>
+        <g id="constellations" stroke="#d4a017" stroke-width="1" fill="none" opacity="0.4"></g>
+        <g id="stars"></g>
+        <g id="chartLabels" fill="#d8b45e" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="1.6"></g>
+      </svg>
+      <p class="readout" id="readout">— Hover a star to read it; click it to open its chart entry.</p>
+    </div>
+    <aside class="rail" aria-label="Brightest star">
+      <h2>Brightest Star</h2>
+      <div id="top-star" class="top-star"></div>
+      <h3>How to Read the Sky</h3>
+      <ul class="legend">
+        <li><span class="star gold">✦</span> Gold star — on the watchlist</li>
+        <li><span class="star">✦</span> Ivory star — pre-token, off the watchlist</li>
+        <li>Star size &amp; glow — implied value; brighter is worth more</li>
+        <li>Gold lines — a constellation: one category, its three brightest stars joined</li>
+        <li>198 stars in all · 40 on the watchlist · 24 live tokens in the calibration</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="brightest" aria-label="Brightest stars">
+    <h2>Brightest Stars</h2>
+    <p class="brightest-sub">The ten brightest lights in this sky. Click a line to open its chart entry.</p>
+    <ol id="star-list"></ol>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search a name or slug…" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="all">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="all">All chains</option></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+      <option value="age">Sort: age</option>
+      <option value="name">Sort: name</option>
+    </select>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <label class="check"><input id="gainers" type="checkbox"> Growing only (7d &gt; 0)</label>
+  </section>
+  <nav class="tabs" aria-label="Views">
+    <button id="tab-board" class="on">The Catalogue — All 198</button>
+    <button id="tab-live">Live Tokens — The Calibration</button>
+    <button id="tab-model">How the Value Is Built</button>
+  </nav>
+  <section id="view-board">
+    <p class="count" id="count"></p>
+    <div class="tablewrap"><table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th>Chains</th><th data-k="tvl">TVL</th><th data-k="growth">7d</th><th data-k="age">Age</th>
+        <th data-k="implied">Implied Value</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint">Click a row for its chart entry: the value broken down factor by factor, and its seven farm steps.</p>
+  </section>
+  <section id="view-detail" hidden>
+    <button id="back" class="back">← Back to the catalogue</button>
+    <article id="detail"></article>
+  </section>
+  <section id="view-live" hidden>
+    <p class="count">Live-token protocols already trade, so the catalogue shows the market&rsquo;s own value for them — never a
+    modelled one. Their median market-cap-to-TVL ratio is the multiple the model calibrates from, so the
+    pre-token sky is valued the way the market already values live protocols of the same size.</p>
+    <div class="tablewrap"><table id="livetab">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market Cap</th><th>Mcap / TVL</th><th>7d</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+  <section id="view-model" hidden>
+    <h2>How the Value Is Built</h2>
+    <p>One formula scores every star — no protocol name is ever special-cased:</p>
+    <p class="formula">implied = TVL × base multiple × growth × maturity × breadth</p>
+    <ul class="model-list" id="model-list"></ul>
+    <h3>Try the Model Yourself</h3>
+    <p>Move a slider and the catalogue re-ranks on the spot. This is exploratory: the submitted board keeps the
+    calibrated model below, so the numbers you see here change but the handed-in ranking does not.</p>
+    <div class="sandbox">
+      <label>Base multiple <span id="bm-val"></span><input id="bm" type="range" min="0.05" max="1" step="0.01"></label>
+      <label>Growth weight <span id="gw-val"></span><input id="gw" type="range" min="0" max="1" step="0.05"></label>
+      <button id="reset-model">Reset to the calibrated model</button>
+    </div>
+    <h3>How to Read a Row</h3>
+    <ul>
+      <li><strong>Watchlist ✦</strong> — the protocol is on the snapshot&rsquo;s watchlist: TVL at or above $50M, no token
+      recorded, and not a wrapped, staked or bridged product of a token that trades.</li>
+      <li><strong>Early</strong> — every other rankable pre-token protocol, at any TVL. The watchlist is a floor,
+      never a ceiling: the atlas exists to find these early.</li>
+      <li><strong>&ldquo;Records no token&rdquo;</strong> — DefiLlama&rsquo;s record carries no token for it. That is not proof it has
+      none, and a token launch is never guaranteed.</li>
+      <li><strong>Farm steps</strong> — concrete actions with a cost and a time each. Start with a fresh wallet,
+      hold the position for the stated days, claim only from the protocol&rsquo;s own published link, and never pay
+      anyone to claim for you.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><p id="foot"></p></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

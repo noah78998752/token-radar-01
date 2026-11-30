@@ -1,0 +1,130 @@
+/* TOKEN RADAR v4 — a midnight star chart / celestial atlas. Deep midnight
+   blue, warm gold, ivory. Serif display type, generous whitespace. System
+   stacks only: nothing here fetches a font, an image or any other network
+   byte. */
+:root{
+  --bg:#0b1026; --bg2:#101838; --panel:#121a3a; --panel2:#0e1430;
+  --ink:#f2ead8; --gold:#d4a017; --gold2:#e8c15a; --muted:#9aa3c7;
+  --dim:#6b7398; --line:rgba(212,160,23,.38); --hair:rgba(242,234,216,.13);
+  --serif:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+::selection{background:var(--gold);color:var(--bg)}
+
+/* ---- Header ---- */
+.top{padding:52px 0 8px;text-align:center}
+.dateline{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font:600 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.dateline span+span::before{content:"·";color:var(--gold);margin-right:18px}
+.kicker{margin:0 0 6px;color:var(--gold);font:600 13px/1.5 var(--sans);letter-spacing:.42em;text-transform:uppercase}
+h1{font:400 64px/1.05 var(--serif);letter-spacing:.01em;margin:0 0 4px;color:var(--ink)}
+.subtitle{font:italic 400 26px/1.3 var(--serif);color:var(--gold2);margin:0 0 22px}
+.lede{max-width:720px;margin:0 auto 10px;color:var(--muted);font-size:16.5px;line-height:1.75}
+.lede em{color:var(--ink);font-style:normal}
+
+/* ---- Sky ---- */
+.sky-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:44px;padding:36px 0 8px;align-items:start}
+.sky-wrap{position:relative}
+#chart{display:block;width:100%;height:auto;background:radial-gradient(120% 90% at 50% 0%,#1c2450 0%,#0b1026 62%);border:1px solid var(--line);border-radius:4px}
+#stars g{cursor:pointer}
+#stars g:hover circle.core{fill:var(--gold2)}
+#chartLabels text{paint-order:stroke;stroke:#0b1026;stroke-width:3.5px;stroke-linejoin:round}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid var(--gold2);outline-offset:2px}
+.readout{margin:16px 0 0;padding:12px 4px 0;border-top:1px solid var(--hair);color:var(--muted);font:italic 400 15px/1.6 var(--serif);min-height:56px}
+.readout b{color:var(--gold2);font-style:normal;font-weight:600}
+.rail h2{font:400 30px/1.15 var(--serif);margin:0 0 14px;color:var(--ink)}
+.rail h3{font:600 12px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px;margin:30px 0 12px}
+.top-star{border:1px solid var(--gold);border-radius:4px;background:linear-gradient(160deg,#141b3d 0%,#0e1430 100%);padding:24px 24px 20px;cursor:pointer}
+.top-star:hover{border-color:var(--gold2)}
+.top-star .rank{font:400 15px/1 var(--serif);color:var(--gold);letter-spacing:.2em}
+.top-star h3{border:0;margin:12px 0 2px;padding:0;color:var(--ink);font:400 28px/1.2 var(--serif);letter-spacing:0;text-transform:none}
+.top-star .cat{color:var(--muted);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+.top-star .val{font:400 40px/1.1 var(--serif);color:var(--gold2);margin:0}
+.top-star .vlabel{font:600 10.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:8px 0 0;white-space:nowrap}
+.top-star .meta{color:var(--muted);font-size:14px;margin:16px 0 0}
+.top-star .go{color:var(--gold);font-size:13px;letter-spacing:.12em;margin:14px 0 0}
+.legend{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.legend li{margin-bottom:9px;padding-left:26px;position:relative}
+.legend .star{position:absolute;left:0;top:1px;color:var(--ink);font-size:15px}
+.legend .star.gold{color:var(--gold)}
+
+/* ---- Brightest stars ---- */
+.brightest{padding:32px 0 6px;border-top:1px solid var(--line);margin-top:24px}
+.brightest h2{font:400 30px/1.15 var(--serif);margin:0 0 4px}
+.brightest-sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+#star-list{list-style:none;margin:0;padding:0}
+#star-list li{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--hair);padding:13px 6px;cursor:pointer}
+#star-list li:hover{background:var(--panel2)}
+#star-list .rn{color:var(--gold);font:400 20px/1 var(--serif);min-width:34px}
+#star-list .nm{font:400 19px/1.3 var(--serif);color:var(--ink);flex:1;min-width:200px}
+#star-list .cat{color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+#star-list .mag{color:var(--gold2);font:400 19px/1 var(--serif);white-space:nowrap}
+#star-list .tv{color:var(--muted);font-size:14px;white-space:nowrap}
+#star-list .wl{color:var(--gold);font-size:12px;letter-spacing:.14em}
+
+/* ---- Controls & tabs ---- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 16px}
+.controls input[type=search],.controls select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:14.5px var(--sans)}
+.controls input[type=search]{flex:1;min-width:220px}
+.controls input[type=search]::placeholder{color:var(--dim)}
+.controls select option{background:var(--panel2)}
+.check{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14.5px}
+.check input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px}
+.tabs{display:flex;gap:0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 18px 9px;font:600 13.5px var(--sans);letter-spacing:.06em;cursor:pointer}
+.tabs button.on{border-bottom-color:var(--gold);color:var(--gold2)}
+.count{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+
+/* ---- Catalogue table ---- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top}
+thead th{background:var(--panel);color:var(--gold);font:600 11.5px var(--sans);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer;border-bottom:1px solid var(--hair)}
+tbody tr:nth-child(even){background:rgba(242,234,216,.025)}
+tbody tr:hover{background:var(--panel)}
+tbody tr.watch td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ranknum{font:400 20px/1.2 var(--serif);color:var(--gold2);white-space:nowrap}
+td.name{font:400 16px/1.35 var(--serif);color:var(--ink);min-width:180px}
+.badge{display:inline-block;font:600 10px var(--sans);letter-spacing:.1em;border:1px solid var(--gold);color:var(--gold2);border-radius:2px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.up{color:#8fd6a0} .down{color:#e08a8a}
+.bar{height:5px;background:rgba(242,234,216,.16);margin-top:6px;min-width:64px;border-radius:2px}
+.bar i{display:block;height:5px;background:var(--muted);border-radius:2px}
+.bar.gold i{background:var(--gold)}
+.hint{color:var(--muted);font-size:14px}
+
+/* ---- Detail (chart entry) ---- */
+.back{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:3px;padding:9px 14px;cursor:pointer;margin-bottom:16px;font:600 13px var(--sans)}
+#detail{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:28px 30px}
+#detail .stamp{display:inline-block;font:600 11px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:2px;padding:5px 11px;margin:0 0 14px}
+#detail h2{margin:0 0 6px;font:400 34px/1.15 var(--serif);color:var(--ink)}
+#detail .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+#detail h3{margin:26px 0 10px;font:400 21px/1.3 var(--serif);color:var(--gold2);border-bottom:1px solid var(--hair);padding-bottom:6px}
+.factors{width:100%;border-collapse:collapse}
+.factors td,.factors th{border-bottom:1px solid var(--hair);padding:10px 14px;color:var(--muted);text-align:left;font-size:14.5px}
+.factors td.num,.factors th.num{text-align:right}
+.factors td:first-child,.factors th:first-child{color:var(--ink)}
+.factors tr:last-child td{font-weight:600;border-bottom:1px solid var(--line);color:var(--gold2)}
+.steps{margin:0;padding-left:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;margin-bottom:13px;padding-left:48px;position:relative;color:var(--muted);font-size:15px}
+.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;font:400 21px/1.2 var(--serif);color:var(--gold)}
+.note{background:rgba(212,160,23,.08);border:1px solid var(--line);border-radius:3px;padding:13px 16px;color:var(--gold2);margin-top:18px;font-size:14.5px}
+.note::before{content:"A note of caution — ";font-weight:600}
+
+/* ---- Model view ---- */
+#view-model h2{font:400 30px/1.2 var(--serif);margin:16px 0 6px}
+#view-model h3{font:400 22px/1.3 var(--serif);color:var(--gold2);margin:26px 0 10px}
+#view-model p,#view-model li{color:var(--muted)}
+.formula{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:3px;padding:16px 18px;font:400 17px var(--serif);color:var(--ink)}
+.model-list li,#view-model ul li{margin-bottom:9px}
+.sandbox{display:flex;flex-wrap:wrap;gap:20px;align-items:end;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.sandbox label{font-size:14.5px;color:var(--muted)}
+.sandbox label span{color:var(--gold2);font-weight:600}
+.sandbox input[type=range]{display:block;width:220px;margin-top:8px;accent-color:var(--gold)}
+.sandbox button{background:var(--gold);border:0;border-radius:3px;padding:11px 16px;font:600 13px var(--sans);letter-spacing:.05em;cursor:pointer;color:var(--bg)}
+footer{color:var(--dim);font-size:13.5px;padding:22px 0 34px;border-top:1px solid var(--hair);margin-top:14px}
+@media (max-width:900px){.sky-grid{grid-template-columns:1fr}h1{font-size:48px}.wrap{padding:0 20px}}
